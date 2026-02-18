@@ -7,21 +7,24 @@
     <meta name="description" content="Calculadora TIRADS baseada nas diretrizes do ACR. Avalie o risco de malignidade de nódulos tireoidianos usando características ultrassonográficas.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
-            --gray-200: #e5e7eb;
-            --gray-300: #d1d5db;
-            --gray-500: #6b7280;
-            --gray-700: #374151;
-            --gray-900: #111827;
+            --primary: #969c3a;
+            --primary-light: #c3cf70;
+            --primary-dark: #7e842c;
+            --dark: #0c0e18;
+            --dark-secondary: #23283c;
+            --gray-100: #f5f5f5;
+            --gray-200: #eceef3;
+            --gray-300: #e2e7f5;
+            --text: #333333;
+            --text-secondary: #545454;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --radius: 10px;
+            --transition: all 0.3s ease;
         }
         
         * {
@@ -31,70 +34,112 @@
         }
         
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--gray-50);
-            color: var(--gray-900);
+            font-family: 'Roboto', sans-serif;
+            background: var(--gray-200);
+            color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
         }
         
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(-10%, -10%); }
+            50% { transform: translate(10%, 10%); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 400;
+        }
+        
+        /* Container */
         .container {
             max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
+            margin: -40px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
         }
         
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            border-radius: 0 0 24px 24px;
-            margin-bottom: 30px;
-        }
-        
-        header h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        
-        header p {
-            opacity: 0.9;
-            font-size: 1rem;
-        }
-        
+        /* Cards */
         .card {
-            background: white;
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
         }
         
-        .card h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: var(--gray-900);
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card-header {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-200);
         }
         
-        .card h2 .icon {
-            width: 32px;
-            height: 32px;
-            background: var(--gray-100);
-            border-radius: 8px;
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
         }
         
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-secondary);
+        }
+        
+        /* Form Groups */
         .form-group {
-            margin-bottom: 24px;
+            margin-bottom: 25px;
         }
         
         .form-group:last-child {
@@ -103,150 +148,203 @@
         
         label {
             display: block;
+            font-family: 'Poppins', sans-serif;
             font-weight: 500;
             margin-bottom: 8px;
-            color: var(--gray-700);
+            color: var(--dark-secondary);
+            font-size: 0.95rem;
         }
         
         .help-text {
-            font-size: 0.875rem;
-            color: var(--gray-500);
-            margin-top: 4px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
         }
         
         select {
             width: 100%;
-            padding: 12px 16px;
+            padding: 14px 18px;
             font-size: 1rem;
-            border: 2px solid var(--gray-200);
-            border-radius: 10px;
-            background: white;
+            font-family: 'Roboto', sans-serif;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius);
+            background: var(--white);
             cursor: pointer;
-            transition: border-color 0.2s;
+            transition: var(--transition);
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23969c3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 12px center;
+            background-position: right 15px center;
             background-size: 20px;
         }
         
         select:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(150, 156, 58, 0.2);
         }
         
+        /* Points Badge */
         .points-badge {
             display: inline-block;
-            padding: 2px 8px;
-            background: var(--gray-100);
-            border-radius: 12px;
-            font-size: 0.75rem;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-left: 8px;
+            color: var(--white);
+            margin-left: 10px;
         }
         
+        /* Result Card */
         .result-card {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
+            color: var(--white);
             text-align: center;
-            padding: 30px;
+            display: none;
         }
         
-        .result-card h2 {
-            color: white;
-            justify-content: center;
+        .result-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .result-card .card-header {
+            border-bottom-color: rgba(255,255,255,0.2);
+        }
+        
+        .result-card .card-icon {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .result-card .card-title {
+            color: var(--white);
         }
         
         .tirads-value {
-            font-size: 4rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 5rem;
             font-weight: 700;
             line-height: 1;
             margin: 20px 0;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
         
-        .tirads-label {
-            font-size: 1.25rem;
-            opacity: 0.9;
-            margin-bottom: 10px;
+        .risk-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 8px;
         }
         
-        .risk-level {
+        .risk-badge {
             display: inline-block;
-            padding: 8px 20px;
-            border-radius: 20px;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
             font-weight: 600;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-        
-        .risk-low { background: #d1fae5; color: #065f46; }
-        .risk-moderate-low { background: #dbeafe; color: #1e40af; }
-        .risk-moderate { background: #fef3c7; color: #92400e; }
-        .risk-moderate-high { background: #fed7aa; color: #c2410c; }
-        .risk-high { background: #fee2e2; color: #991b1b; }
-        
-        .recommendation {
-            background: rgba(255,255,255,0.15);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 20px;
-            text-align: left;
-        }
-        
-        .recommendation h3 {
-            font-size: 1rem;
-            margin-bottom: 10px;
-            opacity: 0.9;
-        }
-        
-        .recommendation p {
             font-size: 0.95rem;
-            line-height: 1.5;
+            margin-bottom: 25px;
         }
+        
+        .risk-low { background: #d4edda; color: #155724; }
+        .risk-moderate-low { background: #cce5ff; color: #004085; }
+        .risk-moderate { background: #fff3cd; color: #856404; }
+        .risk-moderate-high { background: #ffe5d0; color: #8a4b0f; }
+        .risk-high { background: #f8d7da; color: #721c24; }
         
         .total-points {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius);
         }
         
+        /* Summary Grid */
         .summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            text-align: left;
         }
         
         .summary-item {
             background: rgba(255,255,255,0.1);
-            padding: 12px;
-            border-radius: 10px;
-            text-align: left;
+            padding: 15px;
+            border-radius: var(--radius);
         }
         
         .summary-item .label {
             font-size: 0.75rem;
             opacity: 0.8;
+            margin-bottom: 5px;
+            font-family: 'Poppins', sans-serif;
         }
         
         .summary-item .value {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
         }
         
+        /* Recommendation */
+        .recommendation {
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .recommendation h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .recommendation p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Disclaimer */
+        .disclaimer {
+            background: #fff3cd;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 25px 0;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        /* References */
         .references {
-            background: white;
-            border-radius: 16px;
-            padding: 24px;
-            margin-top: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
         }
         
         .references h2 {
-            font-size: 1.25rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
             font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--gray-900);
+            color: var(--dark-secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .references ul {
@@ -255,10 +353,11 @@
         }
         
         .references li {
-            padding: 8px 0;
-            border-bottom: 1px solid var(--gray-100);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-200);
             font-size: 0.9rem;
-            color: var(--gray-700);
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
         
         .references li:last-child {
@@ -274,38 +373,38 @@
             text-decoration: underline;
         }
         
+        /* Footer */
         footer {
             text-align: center;
-            padding: 30px;
-            color: var(--gray-500);
-            font-size: 0.875rem;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
         }
         
-        .disclaimer {
-            background: #fef3c7;
-            border-left: 4px solid #f59e0b;
-            padding: 16px;
-            border-radius: 0 8px 8px 0;
-            margin: 20px 0;
-            font-size: 0.875rem;
-            color: #92400e;
+        footer p {
+            margin-bottom: 5px;
         }
         
+        /* Responsive */
         @media (max-width: 600px) {
-            header h1 {
-                font-size: 1.5rem;
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header {
+                padding: 40px 20px;
             }
             
             .container {
-                padding: 10px;
+                margin-top: -30px;
             }
             
             .card {
-                padding: 16px;
+                padding: 20px;
             }
             
             .tirads-value {
-                font-size: 3rem;
+                font-size: 3.5rem;
             }
             
             .summary-grid {
@@ -315,14 +414,19 @@
     </style>
 </head>
 <body>
-    <header>
-        <h1>🩺 Calculadora TIRADS</h1>
-        <p>Avaliação de Nódulos Tireoidianos conforme diretrizes do ACR</p>
+    <header class="header">
+        <div class="header-content">
+            <h1>🩺 Calculadora TIRADS</h1>
+            <p>Avaliação de Nódulos Tireoidianos conforme diretrizes do ACR</p>
+        </div>
     </header>
     
     <div class="container">
         <div class="card">
-            <h2><span class="icon">📏</span> Tamanho do Nódulo</h2>
+            <div class="card-header">
+                <div class="card-icon">📏</div>
+                <h2 class="card-title">Tamanho do Nódulo</h2>
+            </div>
             <div class="form-group">
                 <label for="noduleSize">Diâmetro máximo (mm)</label>
                 <select id="noduleSize" onchange="calculateTIRADS()">
@@ -343,7 +447,10 @@
         </div>
         
         <div class="card">
-            <h2><span class="icon">🔬</span> Características Ultrassonográficas</h2>
+            <div class="card-header">
+                <div class="card-icon">🔬</div>
+                <h2 class="card-title">Características Ultrassonográficas</h2>
+            </div>
             
             <div class="form-group">
                 <label for="composition">Composição <span class="points-badge" id="compPoints">0 pts</span></label>
@@ -405,13 +512,17 @@
         </div>
         
         <div class="card result-card" id="resultCard" style="display: none;">
-            <h2>Resultado</h2>
-            <div class="tirads-label">Categoria TIRADS</div>
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <h2 class="card-title">Resultado</h2>
+            </div>
+            
+            <div class="risk-label">Categoria TIRADS</div>
             <div class="tirads-value" id="tiradsValue">-</div>
-            <div class="risk-level" id="riskLevel">-</div>
+            <div class="risk-badge" id="riskLevel">-</div>
             
             <div class="total-points">
-                Pontuação total: <span id="totalPoints">0</span> pontos
+                Pontuação total: <strong id="totalPoints">0</strong> pontos
             </div>
             
             <div class="summary-grid">
@@ -448,7 +559,8 @@
         </div>
         
         <div class="disclaimer">
-            <strong>⚠️ Aviso Importante:</strong> Esta calculadora é apenas uma ferramenta de apoio à decisão clínica e não substitui o julgamento médico profissional. Os resultados devem ser interpretados por um profissional de saúde qualificado em conjunto com dados clínicos, exames laboratoriais e histórico do paciente.
+            <strong>⚠️ Aviso Importante:</strong>
+            Esta calculadora é apenas uma ferramenta de apoio à decisão clínica e não substitui o julgamento médico profissional. Os resultados devem ser interpretados por um profissional de saúde qualificado em conjunto com dados clínicos, exames laboratoriais e histórico do paciente.
         </div>
         
         <div class="references">
@@ -460,12 +572,12 @@
                 <li>Horvath E, Silva CF, Majlis S, et al. Construction of an Ultrasound-Based Risk Score for Predicting Malignancy of Thyroid Nodules Based on the ACR-TIRADS. <em>Endocrine</em>. 2017;56(1):104-113.</li>
             </ul>
         </div>
-        
-        <footer>
-            <p>Calculadora TIRADS © 2026 - Desenvolvida para fins educacionais</p>
-            <p>Baseada nas diretrizes do American College of Radiology (ACR)</p>
-        </footer>
     </div>
+    
+    <footer>
+        <p>© 2026 Calculadora TIRADS</p>
+        <p>Baseada nas diretrizes do American College of Radiology (ACR)</p>
+    </footer>
     
     <script>
         const compositionOptions = [
@@ -519,7 +631,7 @@
             const total = comp + echo + shape + margin + foci;
             document.getElementById('totalPoints').textContent = total;
             
-            // Update summary (adjust index -1 because first option is empty)
+            // Update summary
             const sizeSelect = document.getElementById('noduleSize');
             document.getElementById('summarySize').textContent = sizeSelect.options[sizeSelect.selectedIndex].text;
             document.getElementById('summaryComp').textContent = compositionOptions[document.getElementById('composition').selectedIndex - 1] || '-';
@@ -561,7 +673,7 @@
                 if (size >= 5) {
                     recommendation = 'PAAF fortemente recomendada para nódulos ≥5 mm. Avaliação multidisciplinar.';
                 } else {
-                    recommendation = 'Considerar PAAF mesmo para nódulos <5 mm se houver fatores de risco. Discussão em reunião multidisciplinary.';
+                    recommendation = 'Considerar PAAF mesmo para nódulos <5 mm se houver fatores de risco. Discussão em reunião multidisciplinar.';
                 }
             } else {
                 tirads = '-';
@@ -578,13 +690,12 @@
             const sizeFilled = document.getElementById('noduleSize').selectedIndex > 0;
             
             if (compFilled && echoFilled && shapeFilled && marginFilled && fociFilled && sizeFilled) {
-                
                 document.getElementById('resultCard').style.display = 'block';
                 document.getElementById('tiradsValue').textContent = tirads;
                 
                 const riskEl = document.getElementById('riskLevel');
                 riskEl.textContent = risk.text;
-                riskEl.className = 'risk-level ' + risk.class;
+                riskEl.className = 'risk-badge ' + risk.class;
                 
                 document.getElementById('recommendation').textContent = recommendation;
                 
